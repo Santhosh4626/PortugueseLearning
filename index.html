@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brazilian English Accent - Vowel Pronunciation Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A8B3F 0%, #0D5F2A 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #1A8B3F;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .instructions {
+            background: #FFF9E6;
+            border-left: 4px solid #F9C846;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .instructions h3 {
+            color: #1A8B3F;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .instructions p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .vowel-section {
+            margin-bottom: 40px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #FAFAFA;
+        }
+
+        .vowel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1A8B3F;
+        }
+
+        .vowel-symbol {
+            background: #1A8B3F;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-right: 20px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .vowel-description {
+            flex: 1;
+        }
+
+        .vowel-description h3 {
+            color: #2C3E50;
+            margin-bottom: 5px;
+            font-size: 1.3em;
+        }
+
+        .vowel-description p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .pronunciation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .word-card {
+            background: white;
+            border: 2px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .word-card:hover {
+            border-color: #1A8B3F;
+            box-shadow: 0 4px 12px rgba(26, 139, 63, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .word-card.playing {
+            border-color: #0055A4;
+            background: #E3F2FD;
+        }
+
+        .word-type {
+            font-size: 0.85em;
+            color: #0055A4;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .word-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+
+        .phonetic {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .play-button {
+            background: #1A8B3F;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            width: 100%;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .play-button:hover {
+            background: #0D5F2A;
+        }
+
+        .play-button:active {
+            transform: scale(0.98);
+        }
+
+        .play-button.playing {
+            background: #0055A4;
+        }
+
+        .speaker-icon {
+            font-size: 1.2em;
+        }
+
+        .comparison-note {
+            background: #FFF3E0;
+            border-left: 4px solid #F9C846;
+            padding: 12px 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .controls {
+            background: #F5F5F5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        select, input[type="range"] {
+            padding: 8px 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        input[type="range"] {
+            width: 150px;
+        }
+
+        .speed-value {
+            min-width: 40px;
+            font-weight: bold;
+            color: #1A8B3F;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .vowel-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .vowel-symbol {
+                margin-bottom: 10px;
+            }
+
+            .pronunciation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-group {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Brazilian English Accent</h1>
+        <div class="subtitle">Interactive Vowel Pronunciation Guide - Slide 3 Companion</div>
+
+        <div class="instructions">
+            <h3>📢 How to Use This Guide</h3>
+            <p><strong>Click on any word card</strong> to hear the correct English pronunciation. You can adjust the speaking speed and voice below. This tool helps you understand the differences between Brazilian Portuguese pronunciation patterns and correct English vowel sounds.</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="voice-select">Voice:</label>
+                <select id="voice-select">
+                    <option value="">Loading voices...</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="speed-control">Speed:</label>
+                <input type="range" id="speed-control" min="0.5" max="1.5" step="0.1" value="0.8">
+                <span class="speed-value" id="speed-value">0.8x</span>
+            </div>
+        </div>
+
+        <!-- /ɪ/ vs /i/ Section -->
+        <div class="vowel-section">
+            <div class="vowel-header">
+                <div class="vowel-symbol">/ɪ/ vs /i/</div>
+                <div class="vowel-description">
+                    <h3>Short "i" sound (as in "ship") vs Long "ee" sound (as in "sheep")</h3>
+                    <p>Brazilian speakers often pronounce /ɪ/ as /i/, making "ship" sound like "sheep"</p>
+                </div>
+            </div>
+            
+            <div class="pronunciation-grid">
+                <div class="word-card" data-word="sit" data-phonetic="/sɪt/">
+                    <div class="word-type">Correct English /ɪ/</div>
+                    <div class="word-text">sit</div>
+                    <div class="phonetic">/sɪt/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="seat" data-phonetic="/siːt/">
+                    <div class="word-type">What Brazilians often say</div>
+                    <div class="word-text">seat</div>
+                    <div class="phonetic">/siːt/ (different word!)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="bit" data-phonetic="/bɪt/">
+                    <div class="word-type">Correct English /ɪ/</div>
+                    <div class="word-text">bit</div>
+                    <div class="phonetic">/bɪt/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="beat" data-phonetic="/biːt/">
+                    <div class="word-type">What Brazilians often say</div>
+                    <div class="word-text">beat</div>
+                    <div class="phonetic">/biːt/ (different word!)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="live" data-phonetic="/lɪv/">
+                    <div class="word-type">Correct English /ɪ/</div>
+                    <div class="word-text">live (verb)</div>
+                    <div class="phonetic">/lɪv/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="leave" data-phonetic="/liːv/">
+                    <div class="word-type">What Brazilians often say</div>
+                    <div class="word-text">leave</div>
+                    <div class="phonetic">/liːv/ (different word!)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <strong>💡 Key difference:</strong> /ɪ/ is a short, relaxed sound. Your mouth is less tense. /i/ is longer and your tongue is higher. Listen carefully to the difference between "sit" and "seat".
+            </div>
+        </div>
+
+        <!-- /ɛ/ Section -->
+        <div class="vowel-section">
+            <div class="vowel-header">
+                <div class="vowel-symbol">/ɛ/</div>
+                <div class="vowel-description">
+                    <h3>Short "e" sound (as in "bed")</h3>
+                    <p>Brazilian speakers often pronounce this as /e/ (like "bayed"), making it sound like a different word</p>
+                </div>
+            </div>
+            
+            <div class="pronunciation-grid">
+                <div class="word-card" data-word="pen" data-phonetic="/pɛn/">
+                    <div class="word-type">Correct English /ɛ/</div>
+                    <div class="word-text">pen</div>
+                    <div class="phonetic">/pɛn/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="pain" data-phonetic="/peɪn/">
+                    <div class="word-type">What Brazilians often say</div>
+                    <div class="word-text">pain</div>
+                    <div class="phonetic">/peɪn/ (different word!)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="bed" data-phonetic="/bɛd/">
+                    <div class="word-type">Correct English /ɛ/</div>
+                    <div class="word-text">bed</div>
+                    <div class="phonetic">/bɛd/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="less" data-phonetic="/lɛs/">
+                    <div class="word-type">Correct English /ɛ/</div>
+                    <div class="word-text">less</div>
+                    <div class="phonetic">/lɛs/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="test" data-phonetic="/tɛst/">
+                    <div class="word-type">Correct English /ɛ/</div>
+                    <div class="word-text">test</div>
+                    <div class="phonetic">/tɛst/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="better" data-phonetic="/ˈbɛtər/">
+                    <div class="word-type">Correct English /ɛ/</div>
+                    <div class="word-text">better</div>
+                    <div class="phonetic">/ˈbɛtər/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <strong>💡 Key difference:</strong> /ɛ/ is a short, open sound. Drop your jaw more than for /e/. Think of it as halfway between /e/ and /æ/.
+            </div>
+        </div>
+
+        <!-- /æ/ Section -->
+        <div class="vowel-section">
+            <div class="vowel-header">
+                <div class="vowel-symbol">/æ/</div>
+                <div class="vowel-description">
+                    <h3>Short "a" sound (as in "cat")</h3>
+                    <p>This sound doesn't exist in Portuguese! Brazilian speakers approximate with /e/ or /a/</p>
+                </div>
+            </div>
+            
+            <div class="pronunciation-grid">
+                <div class="word-card" data-word="cat" data-phonetic="/kæt/">
+                    <div class="word-type">Correct English /æ/</div>
+                    <div class="word-text">cat</div>
+                    <div class="phonetic">/kæt/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="bad" data-phonetic="/bæd/">
+                    <div class="word-type">Correct English /æ/</div>
+                    <div class="word-text">bad</div>
+                    <div class="phonetic">/bæd/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="man" data-phonetic="/mæn/">
+                    <div class="word-type">Correct English /æ/</div>
+                    <div class="word-text">man</div>
+                    <div class="phonetic">/mæn/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="hat" data-phonetic="/hæt/">
+                    <div class="word-type">Correct English /æ/</div>
+                    <div class="word-text">hat</div>
+                    <div class="phonetic">/hæt/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="apple" data-phonetic="/ˈæpəl/">
+                    <div class="word-type">Correct English /æ/</div>
+                    <div class="word-text">apple</div>
+                    <div class="phonetic">/ˈæpəl/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="happy" data-phonetic="/ˈhæpi/">
+                    <div class="word-type">Correct English /æ/</div>
+                    <div class="word-text">happy</div>
+                    <div class="phonetic">/ˈhæpi/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <strong>💡 Key difference:</strong> /æ/ is unique to English. Open your mouth wide, like you're showing the dentist your teeth. Your tongue should be low and flat. It's NOT the Portuguese "a" sound!
+            </div>
+        </div>
+
+        <!-- /ʌ/ Section -->
+        <div class="vowel-section">
+            <div class="vowel-header">
+                <div class="vowel-symbol">/ʌ/</div>
+                <div class="vowel-description">
+                    <h3>Short "u" sound (as in "cup")</h3>
+                    <p>Brazilian speakers often confuse this with /a/ or /o/, saying "cop" instead of "cup"</p>
+                </div>
+            </div>
+            
+            <div class="pronunciation-grid">
+                <div class="word-card" data-word="cup" data-phonetic="/kʌp/">
+                    <div class="word-type">Correct English /ʌ/</div>
+                    <div class="word-text">cup</div>
+                    <div class="phonetic">/kʌp/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="cop" data-phonetic="/kɑp/">
+                    <div class="word-type">What Brazilians might say</div>
+                    <div class="word-text">cop</div>
+                    <div class="phonetic">/kɑp/ (different word!)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="luck" data-phonetic="/lʌk/">
+                    <div class="word-type">Correct English /ʌ/</div>
+                    <div class="word-text">luck</div>
+                    <div class="phonetic">/lʌk/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="lock" data-phonetic="/lɑk/">
+                    <div class="word-type">What Brazilians might say</div>
+                    <div class="word-text">lock</div>
+                    <div class="phonetic">/lɑk/ (different word!)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="but" data-phonetic="/bʌt/">
+                    <div class="word-type">Correct English /ʌ/</div>
+                    <div class="word-text">but</div>
+                    <div class="phonetic">/bʌt/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="love" data-phonetic="/lʌv/">
+                    <div class="word-type">Correct English /ʌ/</div>
+                    <div class="word-text">love</div>
+                    <div class="phonetic">/lʌv/</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <strong>💡 Key difference:</strong> /ʌ/ is a short, neutral sound made in the middle of your mouth. It's NOT long like "oo" in "boot". Keep it quick and relaxed.
+            </div>
+        </div>
+
+        <!-- Schwa /ə/ Section -->
+        <div class="vowel-section">
+            <div class="vowel-header">
+                <div class="vowel-symbol">/ə/</div>
+                <div class="vowel-description">
+                    <h3>Schwa - The most common sound in English (unstressed syllables)</h3>
+                    <p>Critical! Portuguese speakers pronounce all vowels fully. English reduces unstressed syllables to schwa /ə/</p>
+                </div>
+            </div>
+            
+            <div class="pronunciation-grid">
+                <div class="word-card" data-word="about" data-phonetic="/əˈbaʊt/">
+                    <div class="word-type">Correct English /ə/</div>
+                    <div class="word-text">about</div>
+                    <div class="phonetic">/əˈbaʊt/ (first syllable)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="banana" data-phonetic="/bəˈnænə/">
+                    <div class="word-type">Correct English /ə/</div>
+                    <div class="word-text">banana</div>
+                    <div class="phonetic">/bəˈnænə/ (1st & 3rd syllables)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="sofa" data-phonetic="/ˈsoʊfə/">
+                    <div class="word-type">Correct English /ə/</div>
+                    <div class="word-text">sofa</div>
+                    <div class="phonetic">/ˈsoʊfə/ (second syllable)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="photograph" data-phonetic="/ˈfoʊtəgræf/">
+                    <div class="word-type">Correct English /ə/</div>
+                    <div class="word-text">photograph</div>
+                    <div class="phonetic">/ˈfoʊtəgræf/ (middle syllable)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="chocolate" data-phonetic="/ˈtʃɑːkələt/">
+                    <div class="word-type">Correct English /ə/</div>
+                    <div class="word-text">chocolate</div>
+                    <div class="phonetic">/ˈtʃɑːkələt/ (middle syllable)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+
+                <div class="word-card" data-word="camera" data-phonetic="/ˈkæmərə/">
+                    <div class="word-type">Correct English /ə/</div>
+                    <div class="word-text">camera</div>
+                    <div class="phonetic">/ˈkæmərə/ (2nd & 3rd syllables)</div>
+                    <button class="play-button">
+                        <span class="speaker-icon">🔊</span>
+                        <span>Play Pronunciation</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <strong>💡 Key difference:</strong> Schwa /ə/ is THE most important sound in English! It's a quick, lazy "uh" sound in unstressed syllables. Portuguese speakers give EVERY syllable equal time and full vowels. In English, only STRESSED syllables get full vowels. This is crucial for natural rhythm!
+            </div>
+        </div>
+
+        <div class="instructions" style="margin-top: 40px; background: #E8F5E9; border-left-color: #1A8B3F;">
+            <h3>🎓 Practice Tips</h3>
+            <p><strong>1. Listen carefully</strong> to the difference between minimal pairs (sit/seat, pen/pain, cup/cop)</p>
+            <p><strong>2. Record yourself</strong> saying these words and compare to the audio</p>
+            <p><strong>3. Focus on mouth position</strong> - use a mirror to see how your mouth opens for each sound</p>
+            <p><strong>4. Master the schwa!</strong> It's the secret to natural English rhythm</p>
+            <p><strong>5. Practice daily</strong> - Even 5 minutes a day makes a huge difference</p>
+        </div>
+    </div>
+
+    <script>
+        // Speech Synthesis Setup
+        let voices = [];
+        let currentUtterance = null;
+        let currentCard = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            const voiceSelect = document.getElementById('voice-select');
+            voiceSelect.innerHTML = '';
+
+            // Filter for English voices
+            const englishVoices = voices.filter(voice => voice.lang.startsWith('en'));
+            
+            if (englishVoices.length === 0) {
+                voiceSelect.innerHTML = '<option value="">No English voices available</option>';
+                return;
+            }
+
+            // Prefer US or UK English voices
+            const preferredVoices = englishVoices.filter(v => 
+                v.lang === 'en-US' || v.lang === 'en-GB' || v.lang === 'en-AU'
+            );
+
+            const voicesToShow = preferredVoices.length > 0 ? preferredVoices : englishVoices;
+
+            voicesToShow.forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                voiceSelect.appendChild(option);
+            });
+
+            // Select first US English voice if available
+            const usVoice = voicesToShow.findIndex(v => v.lang === 'en-US');
+            if (usVoice !== -1) {
+                voiceSelect.value = usVoice;
+            }
+        }
+
+        // Load voices
+        loadVoices();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // Speed control
+        const speedControl = document.getElementById('speed-control');
+        const speedValue = document.getElementById('speed-value');
+
+        speedControl.addEventListener('input', (e) => {
+            speedValue.textContent = e.target.value + 'x';
+        });
+
+        // Speak function
+        function speakWord(word, card) {
+            // Cancel any ongoing speech
+            if (currentUtterance) {
+                speechSynthesis.cancel();
+                if (currentCard) {
+                    currentCard.classList.remove('playing');
+                    const button = currentCard.querySelector('.play-button');
+                    button.classList.remove('playing');
+                    button.innerHTML = '<span class="speaker-icon">🔊</span><span>Play Pronunciation</span>';
+                }
+            }
+
+            // Create new utterance
+            const utterance = new SpeechSynthesisUtterance(word);
+            
+            // Get selected voice
+            const voiceSelect = document.getElementById('voice-select');
+            const englishVoices = voices.filter(voice => voice.lang.startsWith('en'));
+            const preferredVoices = englishVoices.filter(v => 
+                v.lang === 'en-US' || v.lang === 'en-GB' || v.lang === 'en-AU'
+            );
+            const voicesToShow = preferredVoices.length > 0 ? preferredVoices : englishVoices;
+            
+            if (voiceSelect.value !== '' && voicesToShow[voiceSelect.value]) {
+                utterance.voice = voicesToShow[voiceSelect.value];
+            }
+
+            // Set speed
+            utterance.rate = parseFloat(speedControl.value);
+            
+            // Set pitch (slightly lower for clearer pronunciation)
+            utterance.pitch = 1.0;
+
+            // Visual feedback
+            card.classList.add('playing');
+            currentCard = card;
+            const button = card.querySelector('.play-button');
+            button.classList.add('playing');
+            button.innerHTML = '<span class="speaker-icon">🔊</span><span>Playing...</span>';
+
+            // Event handlers
+            utterance.onend = () => {
+                card.classList.remove('playing');
+                button.classList.remove('playing');
+                button.innerHTML = '<span class="speaker-icon">🔊</span><span>Play Pronunciation</span>';
+                currentUtterance = null;
+                currentCard = null;
+            };
+
+            utterance.onerror = () => {
+                card.classList.remove('playing');
+                button.classList.remove('playing');
+                button.innerHTML = '<span class="speaker-icon">🔊</span><span>Play Pronunciation</span>';
+                currentUtterance = null;
+                currentCard = null;
+            };
+
+            currentUtterance = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        // Add click handlers to all word cards
+        document.querySelectorAll('.word-card').forEach(card => {
+            const word = card.dataset.word;
+            const button = card.querySelector('.play-button');
+            
+            // Click on card or button
+            card.addEventListener('click', (e) => {
+                speakWord(word, card);
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && currentUtterance) {
+                speechSynthesis.cancel();
+                if (currentCard) {
+                    currentCard.classList.remove('playing');
+                    const button = currentCard.querySelector('.play-button');
+                    button.classList.remove('playing');
+                    button.innerHTML = '<span class="speaker-icon">🔊</span><span>Play Pronunciation</span>';
+                }
+                currentUtterance = null;
+                currentCard = null;
+            }
+        });
+    </script>
+</body>
+</html>
